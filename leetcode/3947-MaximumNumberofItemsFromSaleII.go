@@ -44,6 +44,7 @@ package main
 
 import "fmt"
 import "slices"
+import "unsafe"
 
 // 贪心
 func maximumSaleItems(items [][]int, budget int) int {
@@ -82,6 +83,51 @@ func maximumSaleItems(items [][]int, budget int) int {
     return res + budget / minPrice // 剩余的钱买最便宜的物品
 }
 
+var freq, cost [100_001]uint32
+
+func castSlice[T1, T2 any](arr []T2) []T1 {
+    return unsafe.Slice((*T1)(unsafe.Pointer(&arr[0])), len(arr))
+}
+
+func maximumSaleItems1(items [][]int, budget int) (total int) {
+    n := len(items)
+    mx, mn := 0, 1 << 61
+    freq := make([]uint32, n+1)
+    for _, it := range items {
+        freq[it[0]]++
+        mx, mn = max(mx, it[0]), min(mn, it[1])
+    }
+    cost := freq[:n + 1] // reuse memory
+    for f := 1; f <= n; f++ {
+        if freq[f] > 0 {
+            var s uint32
+            for m := f; m <= n; m += f {
+                s += freq[m]
+            }
+            cost[f] = s - 1
+        }
+    }
+    deals := castSlice[uint64](items)[:0]
+    for _, it := range items {
+        p, c := it[1], cost[it[0]]
+        if p < 2 * mn && c > 0 {
+            deals = append(deals, uint64(p)<<32|uint64(c))
+        }
+    }
+    slices.Sort(deals)
+    for _, d := range deals {
+        p, c := int(d>>32), int(uint32(d))
+        take := min(c, budget / p)
+        budget -= take * p
+        total += 2 * take
+        if take < c {
+            break
+        }
+    }
+    clear(freq[:mx+1])
+    return total + budget / mn
+}
+
 func main() {
     // Example 1:
     // Input: items = [[1,6],[2,4],[3,5]], budget = 19
@@ -103,4 +149,7 @@ func main() {
     // Buying item 2 gives no free copy, because factor2 = 6 does not divide the factor of any other item.
     // You leave with 4 purchased copies and 3 free copies, for a total of 7 item copies.
     fmt.Println(maximumSaleItems([][]int{{2,8},{1,10},{6,6},{4,12},{5,20},{5,17}}, 35)) // 7
+
+    fmt.Println(maximumSaleItems1([][]int{{1,6},{2,4},{3,5}}, 19)) // 5
+    fmt.Println(maximumSaleItems1([][]int{{2,8},{1,10},{6,6},{4,12},{5,20},{5,17}}, 35)) // 7
 }
