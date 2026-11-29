@@ -54,6 +54,7 @@ package main
 //     uj != vj
 
 import "fmt"
+import "unsafe"
 
 func friendRequests(n int, restrictions [][]int, requests [][]int) []bool {
     res, parent := []bool{}, make([]int, n)
@@ -131,6 +132,85 @@ func friendRequests1(n int, restrictions [][]int, requests [][]int) []bool {
     return res
 }
 
+var uf, size, head, tail, freq [1000]int32
+var edges [2000][2]int32
+
+func castSlice[T1, T2 any](arr []T2, n int) []T1 {
+    return unsafe.Slice((*T1)(unsafe.Pointer(&arr[0])), n)
+}
+
+func find(x int32) int32 {
+    for uf[x] != x {
+        uf[x] = uf[uf[x]]
+        x = uf[x]
+    }
+    return x
+}
+
+func add(x, y, k int32) {
+    edges[k][0], edges[k][1] = y, -1
+    if head[x] < 0 {
+        head[x] = k
+    } else {
+        edges[tail[x]][1] = k
+    }
+    tail[x] = k
+    freq[x]++
+}
+
+func banned(u, v int32) bool {
+    if freq[u] > freq[v] {
+        u, v = v, u
+    }
+    for e := head[u]; e >= 0; e = edges[e][1] {
+        if find(edges[e][0]) == v {
+            return true
+        }
+    }
+    return false
+}
+
+func friendRequests2(n int, restrictions [][]int, requests [][]int) []bool {
+    for i := range n {
+        uf[i], size[i], head[i], tail[i], freq[i] = int32(i), 1, -1, -1, 0
+    }
+    k := int32(0)
+    for _, r := range restrictions {
+        x, y := int32(r[0]), int32(r[1])
+        add(x, y, k)
+        add(y, x, k+1)
+        k += 2
+    }
+    res := make([]bool, len(requests))
+    for i, q := range requests {
+        u, v := find(int32(q[0])), find(int32(q[1]))
+        if u == v {
+            res[i] = true
+            continue
+        }
+        if banned(u, v) {
+            continue
+        }
+        if size[u] > size[v] {
+            u, v = v, u
+        }
+        // splice u's restriction list onto v's in O(1)
+        if head[u] >= 0 {
+            if head[v] < 0 {
+                head[v] = head[u]
+            } else {
+                edges[tail[v]][1] = head[u]
+            }
+            tail[v] = tail[u]
+            freq[v] += freq[u]
+        }
+        uf[u] = v
+        size[v] += size[u]
+        res[i] = true
+    }
+    return res
+}
+
 func main() {
     // Example 1:
     // Input: n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]
@@ -159,4 +239,8 @@ func main() {
     fmt.Println(friendRequests1(3, [][]int{{0,1}},[][]int{{0,2},{2,1}})) // [true,false]
     fmt.Println(friendRequests1(3, [][]int{{0,1}},[][]int{{1,2},{0,2}})) // [true,false]
     fmt.Println(friendRequests1(5, [][]int{{0,1},{1,2},{2,3}},[][]int{{0,4},{1,2},{3,1},{3,4}})) // [true,false,true,false]
+
+    fmt.Println(friendRequests2(3, [][]int{{0,1}},[][]int{{0,2},{2,1}})) // [true,false]
+    fmt.Println(friendRequests2(3, [][]int{{0,1}},[][]int{{1,2},{0,2}})) // [true,false]
+    fmt.Println(friendRequests2(5, [][]int{{0,1},{1,2},{2,3}},[][]int{{0,4},{1,2},{3,1},{3,4}})) // [true,false,true,false]
 }
