@@ -2171,6 +2171,7 @@
 [4123. Minimum Cost to Delete Array Elements](./leetcode/4123-MinimumCostToDeleteArrayElements.go)   
 [4124. Minimum Operations to Make Mountain Array II](./leetcode/4124-MinimumOperationsToMakeMountainArrayII.go)   
 [4125. Find the Mirror Exception](./leetcode/4125-FindtheMirrorException.go)   
+[4127. Maximum Billboard Revenue](./leetcode/4127-MaximumBillboardRevenue.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    

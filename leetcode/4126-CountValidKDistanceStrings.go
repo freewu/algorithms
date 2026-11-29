@@ -31,7 +31,6 @@ package main
 
 import "fmt"
 
-
 func countValidStrings(n, k int) int {
     mod := 1_000_000_007
     pow := func(x, n int) int {
@@ -46,8 +45,6 @@ func countValidStrings(n, k int) int {
     }
     return pow(26, k) * pow(25, n-k) % mod
 }
-
-
 
 func main() {
     // Example 1:
