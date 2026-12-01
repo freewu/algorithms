@@ -3349,6 +3349,7 @@
 [4115. Sum of Compatible Numbers in Range II](./leetcode/4115-SumOfCompatibleNumbersInRangeII.go)   
 [4117. Minimum Range After Sum Operations](./leetcode/4117-MinimumRangeAfterSumOperations.go)   
 [4126. Count Valid K-Distance Strings](./leetcode/4126-CountValidKDistanceStrings.go)   
+[4129. Count K-Products in Range](./leetcode/4129-CountKProductsInRange.go)   
 
 # Stack
 [225. Implement Stack using Queues](./leetcode/225-ImplementStackUsingQueues.go)   
