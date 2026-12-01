@@ -45,32 +45,32 @@ func countKProducts(k int, l int, r int) int {
         }
         return res
     }
-	// 先算 k!，如果 k! > r 直接返回0
-	minProd := factorial(k)
-	if minProd > r {
-		return 0
-	}
-	seen := make(map[int]bool)
-	var dfs func(start, picked int, product int)
-	dfs = func(start, picked int, product int) {
-		if picked == k {
-			if product >= l && product <= r {
-				seen[product] = true
-			}
-			return
-		}
-		x := start
-		for {
-			next := product * x
-			if next > r {
-				break
-			}
-			dfs(x+1, picked+1, next)
-			x++
-		}
-	}
-	dfs(1, 0, 1)
-	return len(seen)
+    // 先算 k!，如果 k! > r 直接返回0
+    minProd := factorial(k)
+    if minProd > r {
+        return 0
+    }
+    seen := make(map[int]bool)
+    var dfs func(start, picked int, product int)
+    dfs = func(start, picked int, product int) {
+        if picked == k {
+            if product >= l && product <= r {
+                seen[product] = true
+            }
+            return
+        }
+        x := start
+        for {
+            next := product * x
+            if next > r {
+                break
+            }
+            dfs(x+1, picked+1, next)
+            x++
+        }
+    }
+    dfs(1, 0, 1)
+    return len(seen)
 }
 
 func main() {
