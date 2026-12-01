@@ -64,4 +64,16 @@ func main() {
     // Output: 10
     // Explanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5th is 10.
     fmt.Println(nthUglyNumber(5,2,11,13)) // 10
+
+    fmt.Println(nthUglyNumber(1,1,1,1)) // 1
+    fmt.Println(nthUglyNumber(1_000_000_000,1,1,1)) // 1000000000
+    fmt.Println(nthUglyNumber(1,1_000_000_000,1,1)) // 1
+    fmt.Println(nthUglyNumber(1,1,1_000_000_000,1)) // 1
+    fmt.Println(nthUglyNumber(1,1,1,1_000_000_000)) // 1
+    fmt.Println(nthUglyNumber(1_000_000_000,1_000_000_000,1,1)) // 1000000000
+    fmt.Println(nthUglyNumber(1_000_000_000,1,1_000_000_000,1)) // 1000000000
+    fmt.Println(nthUglyNumber(1_000_000_000,1,1,1_000_000_000)) // 1000000000
+    fmt.Println(nthUglyNumber(1,1_000_000_000,1,1_000_000_000)) // 1
+    fmt.Println(nthUglyNumber(1,1_000_000_000,1_000_000_000,1)) // 1
+    fmt.Println(nthUglyNumber(1,1,1_000_000_000,1_000_000_000)) // 1
 }
