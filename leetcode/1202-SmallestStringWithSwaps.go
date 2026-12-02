@@ -169,6 +169,82 @@ func smallestStringWithSwaps2(s string, pairs [][]int) string {
     return string(smallStr)
 }
 
+func smallestStringWithSwaps3(s string, pairs [][]int) string {
+    n := len(s)
+    dsu := NewDSU(n)
+    for _, p := range pairs {
+        dsu.Union(p[0], p[1])
+    }
+    type Group struct {
+        valsCnt [26]int
+        indices []int
+    }
+    groups := make(map[int]*Group)
+    for x := range n {
+        gid := dsu.Get(x)
+        g := groups[gid]
+        if g == nil {
+            g = new(Group)
+            groups[gid] = g
+        }
+        g.indices = append(g.indices, x)
+        g.valsCnt[int(s[x]-'a')]++
+    }
+    res := make([]byte, n)
+    for _, g := range groups {
+        for i, j := 0, 0; i < len(g.indices); i++ {
+            for ; g.valsCnt[j] == 0; j++ {
+            }
+            res[g.indices[i]] = byte(j) + 'a'
+            g.valsCnt[j]--
+        }
+    }
+    return string(res)
+}
+
+type DSU struct {
+    parent []int
+    rank   []int
+}
+
+func NewDSU(n int) *DSU {
+    p, r := make([]int, n), make([]int, n)
+    for i := range n {
+        p[i] = i
+    }
+    return &DSU{p, r}
+}
+
+func (dsu *DSU) Get(x int) int {
+    root := x
+    for dsu.parent[root] != root {
+        root = dsu.parent[root]
+    }
+    i := x
+    for dsu.parent[i] != i {
+        j := dsu.parent[i]
+        dsu.parent[i] = root
+        i = j
+    }
+    return root
+}
+
+func (dsu *DSU) Union(x int, y int) {
+    x = dsu.Get(x)
+    y = dsu.Get(y)
+    if x == y {
+        return
+    }
+    if dsu.rank[x] == dsu.rank[y] {
+        dsu.rank[x]++
+    }
+    if dsu.rank[x] > dsu.rank[y] {
+        dsu.parent[y] = x
+    } else {
+        dsu.parent[x] = y
+    }
+}
+
 func main() {
     // Example 1:
     // Input: s = "dcab", pairs = [[0,3],[1,2]]
@@ -194,11 +270,28 @@ func main() {
     // Swap s[0] and s[1], s = "abc"
     fmt.Println(smallestStringWithSwaps("cba",[][]int{{0,1},{1,2}})) // "abc"
 
+    fmt.Println(smallestStringWithSwaps("leetcode",[][]int{{0,1},{1,2}})) // "eeltcode"
+    fmt.Println(smallestStringWithSwaps("bluefrog",[][]int{{0,1},{1,2}})) // "bluefrog"
+    fmt.Println(smallestStringWithSwaps("freewu",[][]int{{0,1},{1,2}})) // "efrewu"
+
     fmt.Println(smallestStringWithSwaps1("dcab",[][]int{{0,3},{1,2}})) // "bacd"
     fmt.Println(smallestStringWithSwaps1("dcab",[][]int{{0,3},{1,2},{0,2}})) // "abcd"
     fmt.Println(smallestStringWithSwaps1("cba",[][]int{{0,1},{1,2}})) // "abc"
+    fmt.Println(smallestStringWithSwaps1("leetcode",[][]int{{0,1},{1,2}})) // "eeltcode"
+    fmt.Println(smallestStringWithSwaps1("bluefrog",[][]int{{0,1},{1,2}})) // "bluefrog"
+    fmt.Println(smallestStringWithSwaps1("freewu",[][]int{{0,1},{1,2}})) // "efrewu"
 
     fmt.Println(smallestStringWithSwaps2("dcab",[][]int{{0,3},{1,2}})) // "bacd"
     fmt.Println(smallestStringWithSwaps2("dcab",[][]int{{0,3},{1,2},{0,2}})) // "abcd"
     fmt.Println(smallestStringWithSwaps2("cba",[][]int{{0,1},{1,2}})) // "abc"
+    fmt.Println(smallestStringWithSwaps2("leetcode",[][]int{{0,1},{1,2}})) // "eeltcode"
+    fmt.Println(smallestStringWithSwaps2("bluefrog",[][]int{{0,1},{1,2}})) // "bluefrog"
+    fmt.Println(smallestStringWithSwaps2("freewu",[][]int{{0,1},{1,2}})) // "efrewu"
+
+    fmt.Println(smallestStringWithSwaps3("dcab",[][]int{{0,3},{1,2}})) // "bacd"
+    fmt.Println(smallestStringWithSwaps3("dcab",[][]int{{0,3},{1,2},{0,2}})) // "abcd"
+    fmt.Println(smallestStringWithSwaps3("cba",[][]int{{0,1},{1,2}})) // "abc"
+    fmt.Println(smallestStringWithSwaps3("leetcode",[][]int{{0,1},{1,2}})) // "eeltcode"
+    fmt.Println(smallestStringWithSwaps3("bluefrog",[][]int{{0,1},{1,2}})) // "bluefrog"
+    fmt.Println(smallestStringWithSwaps3("freewu",[][]int{{0,1},{1,2}})) // "efrewu"
 }
