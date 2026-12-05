@@ -90,6 +90,21 @@ func resultingString2(s string) string {
     return string(stack)
 }
 
+func resultingString3(s string) string {
+    stack := make([]byte, 0, len(s))
+    for i := 0; i < len(s); i++ {
+        if len(stack) > 0 {
+            d := int(stack[len(stack)-1]) - int(s[i])
+            if d == 1 || d == -1 || d == 25 || d == -25 {
+                stack = stack[:len(stack)-1]
+                continue
+            }
+        }
+        stack = append(stack, s[i])
+    }
+    return string(stack)
+}
+
 func main() {
     // Example 1:
     // Input: s = "abc"
@@ -116,16 +131,26 @@ func main() {
 
     fmt.Println(resultingString("bluefrog")) // "blurog"
     fmt.Println(resultingString("leetcode")) // "leetco"
+    fmt.Println(resultingString("freewu")) // "freewu"
 
     fmt.Println(resultingString1("abc")) // "c"
     fmt.Println(resultingString1("adcb")) // ""
     fmt.Println(resultingString1("zadb")) // "db"
     fmt.Println(resultingString1("bluefrog")) // "blurog"
     fmt.Println(resultingString1("leetcode")) // "leetco"
+    fmt.Println(resultingString1("freewu")) // "freewu"
 
     fmt.Println(resultingString2("abc")) // "c"
     fmt.Println(resultingString2("adcb")) // ""
     fmt.Println(resultingString2("zadb")) // "db"
     fmt.Println(resultingString2("bluefrog")) // "blurog"
     fmt.Println(resultingString2("leetcode")) // "leetco"
+    fmt.Println(resultingString2("freewu")) // "freewu"
+
+    fmt.Println(resultingString3("abc")) // "c"
+    fmt.Println(resultingString3("adcb")) // ""
+    fmt.Println(resultingString3("zadb")) // "db"
+    fmt.Println(resultingString3("bluefrog")) // "blurog"
+    fmt.Println(resultingString3("leetcode")) // "leetco"
+    fmt.Println(resultingString3("freewu")) // "freewu"
 }
