@@ -33,6 +33,7 @@ package main
 
 import "fmt"
 
+// 超出时间限制 596 / 1224
 func countKProducts(k int, l int, r int) int {
     factorial := func(n int) int {
         res := 1
@@ -73,6 +74,62 @@ func countKProducts(k int, l int, r int) int {
     return len(seen)
 }
 
+const N = 1000001
+
+var (
+    fc    [N][]int
+    dp    [][2]int
+    rlis  [][7]int
+)
+
+func init() {
+    // 筛法求每个数的真因子列表（>=2）
+    for i := 2; i < N; i++ {
+        for j := i; j < N; j += i {
+            fc[j] = append(fc[j], i)
+        }
+    }
+    dp = make([][2]int, N)
+    dp[0] = [2]int{0, 0}
+    dp[1] = [2]int{1, 1}
+    for i := 2; i < N; i++ {
+        a, b := 2, i
+        for _, j := range fc[i] {
+            k := i / j
+            dkA, dkB := dp[k][0], dp[k][1]
+            if dkB < j && (dkA >= a || (dkA == a-1 && j < b)) {
+                a, b = dkA+1, j
+            }
+        }
+        dp[i] = [2]int{a, b}
+    }
+    var ls [7]int
+    rlis = make([][7]int, N)
+    for idx := 0; idx < N; idx++ {
+        iVal := dp[idx][0]
+        if iVal >= 3 {
+            for j := 0; j < iVal-2; j++ {
+                ls[j]++
+            }
+        }
+        rlis[idx] = ls
+    }
+}
+
+func countKProducts1(k int, l int, r int) int {
+    if k >= 10 {
+        return 0
+    }
+    pos := k - 3
+    if pos < 0 || pos >= 7 {
+        return 0
+    }
+    if l == 0 {
+        return rlis[r][pos]
+    }
+    return rlis[r][pos] - rlis[l-1][pos]
+}
+
 func main() {
     // Example 1:
     // Input: k = 3, l = 1, r = 12
@@ -100,4 +157,13 @@ func main() {
     fmt.Println(countKProducts(100,1_000_000,1_000_000)) // 0
     fmt.Println(countKProducts(100,1,1_000_000)) // 0
     fmt.Println(countKProducts(3,1,1_000_000)) // 921333
+
+    fmt.Println(countKProducts1(3,1,12)) // 4
+    fmt.Println(countKProducts1(4,120,128)) // 3
+    fmt.Println(countKProducts1(3,1,1)) // 0
+    fmt.Println(countKProducts1(100,1,1)) // 0
+    fmt.Println(countKProducts1(3,1_000_000,1_000_000)) // 1
+    fmt.Println(countKProducts1(100,1_000_000,1_000_000)) // 0
+    fmt.Println(countKProducts1(100,1,1_000_000)) // 0
+    fmt.Println(countKProducts1(3,1,1_000_000)) // 921333
 }
