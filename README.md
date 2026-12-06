@@ -2867,6 +2867,7 @@
 [4104. Count Valid Substrings II](./leetcode/4104-CountValidSubstringsII.go)   
 [4105. Repeated String Match II](./leetcode/4105-RepeatedStringMatchII.go)   
 [4106. Find Mismatched Segments Between Two Strings](./leetcode/4106-FindMismatchedSegmentsBetweenTwoStrings.go)   
+[4131. Decrypt the Message](./leetcode/4131-DecryptTheMessage.go)
 
 # Dynamic Programming
 [276. Paint Fence](./leetcode/276-PaintFence.go)   
