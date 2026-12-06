@@ -76,4 +76,11 @@ func main() {
     // Output: -1
     // Explanation: If we place a food bucket at every empty index as shown, the hamster at index 2 will not be able to eat.
     fmt.Println(minimumBuckets(".HHH.")) // -1
+
+    fmt.Println(minimumBuckets("..........")) // 0
+    fmt.Println(minimumBuckets("HHHHHHHHHH")) // -1
+    fmt.Println(minimumBuckets(".H.H.H.H.H")) // 3
+    fmt.Println(minimumBuckets("H.H.H.H.H.")) // 3
+    fmt.Println(minimumBuckets(".....HHHHH")) // -1
+    fmt.Println(minimumBuckets("HHHHH.....")) // -1
 }
