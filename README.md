@@ -3727,6 +3727,7 @@
 [4100. Minimum Cost Path With Even XOR Parity](./leetcode/4100-MinimumCostPathWithEvenXORParity.go)   
 [4108. Minimum Cost to Make Red Nodes Connected](./leetcode/4108-MinimumCostToMakeRedNodesConnected.go)   
 [4122. Earliest Signal Activation Times](./leetcode/4122-EarliestSignalActivationTimes.go)   
+[4135. Minimum Steps to Target Cell](./leetcode/4135-MinimumStepsToTargetCell.go)   
 
 # Trie
 [386. Lexicographical Numbers](./leetcode/386-LexicographicalNumbers.go)   
