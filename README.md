@@ -3414,6 +3414,7 @@
 [513. Find Bottom Left Tree Value](./leetcode/513-FindBottomLeftTreeValue.go)   
 [515. Find Largest Value in Each Tree Row](./leetcode/515-FindLargestValueInEachTreeRow.go)   
 [530. Minimum Absolute Difference in BST](./leetcode/530-MinimumAbsoluteDifferenceInBST.go)   
+[536. Construct Binary Tree from String](./leetcode/536-ConstructBinaryTreeFromString.go)   
 [538. Convert BST to Greater Tree](./leetcode/538-ConvertBSTtoGreaterTree.go)   
 [543. Diameter of Binary Tree](./leetcode/543-DiameterOfBinaryTree.go)   
 [545. Boundary of Binary Tree](./leetcode/545-BoundaryOfBinaryTree.go)   

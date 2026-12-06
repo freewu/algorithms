@@ -27,6 +27,8 @@ package main
 //     s consists of digits, '(', ')', and '-' only.
 
 import "fmt"
+import "strconv"
+import "strings"
 
 // Definition for a binary tree node.
 type TreeNode struct {
@@ -262,22 +264,61 @@ func str2tree1(s string) *TreeNode {
     return stack[len(stack)-1]
 }
 
+
+func str2tree2(s string) *TreeNode {
+    var dfs func(s string) *TreeNode
+    dfs = func(s string) *TreeNode {
+        if s == "" {
+            return nil
+        }
+        p := strings.IndexAny(s, "(")
+        if p == -1 {
+            v, _ := strconv.Atoi(s)
+            return &TreeNode{Val: v}
+        }
+        v, _ := strconv.Atoi(s[:p])
+        root := &TreeNode{Val: v}
+        start, count := p, 0
+        for i := p; i < len(s); i++ {
+            if s[i] == '(' {
+                count++
+            } else if s[i] == ')' {
+                count--
+            }
+            if count == 0 {
+                if p == start {
+                    root.Left = dfs(s[start+1 : i])
+                    start = i + 1
+                } else {
+                    root.Right = dfs(s[start+1 : i])
+                }
+            }
+        }
+        return root
+    }
+    return dfs(s)
+}
+
 func main() {
     // Example 1:
     // <img src="" />
     // Input: s = "4(2(3)(1))(6(5))"
     // Output: [4,2,6,3,1,5]
-    fmt.Println(str2tree("4(2(3)(1))(6(5))"))
+    printTree(str2tree("4(2(3)(1))(6(5))"))
     // Example 2:
     // Input: s = "4(2(3)(1))(6(5)(7))"
     // Output: [4,2,6,3,1,5,7]
-    fmt.Println(str2tree("4(2(3)(1))(6(5)(7))"))
+    printTree(str2tree("4(2(3)(1))(6(5)(7))"))
     // Example 3:
     // Input: s = "-4(2(3)(1))(6(5)(7))"
     // Output: [-4,2,6,3,1,5,7]
-    fmt.Println(str2tree("-4(2(3)(1))(6(5)(7))"))
+    printTree(str2tree("-4(2(3)(1))(6(5)(7))"))
 
-    fmt.Println(str2tree1("4(2(3)(1))(6(5))"))
-    fmt.Println(str2tree1("4(2(3)(1))(6(5)(7))"))
-    fmt.Println(str2tree1("-4(2(3)(1))(6(5)(7))"))
+    printTree(str2tree1("4(2(3)(1))(6(5))"))
+    printTree(str2tree1("4(2(3)(1))(6(5)(7))"))
+    printTree(str2tree1("-4(2(3)(1))(6(5)(7))"))
+
+    printTree(str2tree2("4(2(3)(1))(6(5))"))
+    printTree(str2tree2("4(2(3)(1))(6(5)(7))"))
+    printTree(str2tree2("-4(2(3)(1))(6(5)(7))"))
 }
