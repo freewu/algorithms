@@ -2174,6 +2174,7 @@
 [4127. Maximum Billboard Revenue](./leetcode/4127-MaximumBillboardRevenue.go)   
 [4128. Weighted Range Sum Queries](./leetcode/4128-WeightedRangeSumQueries.go)   
 [4132. Valid Prefix Sum Rearrangement](./leetcode/4132-ValidPrefixSumRearrangement.go)   
+[4133. Longest Mirror Subsequence](./leetcode/4133-LongestMirrorSubsequence.go)   
 [4134. K-Step Array Simulation](./leetcode/4134-KStepArraySimulation.go)   
 
 # String
