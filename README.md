@@ -2173,6 +2173,7 @@
 [4125. Find the Mirror Exception](./leetcode/4125-FindtheMirrorException.go)   
 [4127. Maximum Billboard Revenue](./leetcode/4127-MaximumBillboardRevenue.go)   
 [4128. Weighted Range Sum Queries](./leetcode/4128-WeightedRangeSumQueries.go)   
+[4134. K-Step Array Simulation](./leetcode/4134-KStepArraySimulation.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    
