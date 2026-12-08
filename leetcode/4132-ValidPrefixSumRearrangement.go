@@ -28,6 +28,7 @@ package main
 //     1 <= k <= 10^{14}
 
 import "fmt"
+import "slices"
 
 func rearrangeArray(nums []int, k int64) []int {
     // 找到最小值下标
@@ -69,6 +70,31 @@ func rearrangeArray(nums []int, k int64) []int {
     return nums
 }
 
+func rearrangeArray1(nums []int, k int64) []int {
+    n, sum := len(nums), 0
+    mni := slices.Index(nums, slices.Min(nums))
+    nums[mni], nums[0] = nums[0], nums[mni]
+    mxi := slices.Index(nums, slices.Max(nums))
+    nums[mxi], nums[n-1] = nums[n-1], nums[mxi]
+    for i, v := range nums {
+        sum += v
+        if sum < int(k) {
+            continue
+        }
+        if sum == int(k) {
+            if i == n-1 || nums[0] == nums[n-1] {
+                return nil
+            }
+            if nums[i] == nums[n-1] {
+                nums[i], nums[0] = nums[0], nums[i]
+            }
+            nums[i], nums[n-1] = nums[n-1], nums[i]
+        }
+        break
+    }
+    return nums
+}
+
 func main() {
     // Example 1:
     // Input: nums = [3,1,4,2], k = 5
@@ -85,6 +111,11 @@ func main() {
     //     Therefore, no valid rearrangement exists, so the answer is an empty array.
     fmt.Println(rearrangeArray([]int{1,2,3}, 6)) // []
 
-    fmt.Println(rearrangeArray([]int{1,2,3,4,5,6,7,8,9}, 6)) // []
-    fmt.Println(rearrangeArray([]int{9,8,7,6,5,4,3,2,1}, 6)) // []
+    fmt.Println(rearrangeArray([]int{1,2,3,4,5,6,7,8,9}, 2)) // [1 2 3 4 5 6 7 8 9]
+    fmt.Println(rearrangeArray([]int{9,8,7,6,5,4,3,2,1}, 2)) // [1 8 7 6 5 4 3 2 9]
+
+    fmt.Println(rearrangeArray1([]int{3,1,4,2}, 5)) // [1,2,3,4]
+    fmt.Println(rearrangeArray1([]int{1,2,3}, 6)) // []
+    fmt.Println(rearrangeArray1([]int{1,2,3,4,5,6,7,8,9}, 2)) // [1 2 3 4 5 6 7 8 9]
+    fmt.Println(rearrangeArray1([]int{9,8,7,6,5,4,3,2,1}, 2)) // [1 8 7 6 5 4 3 2 9]
 }
