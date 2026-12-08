@@ -87,6 +87,32 @@ func minimumAverageDifference1(nums []int) int {
     return res
 }
 
+func minimumAverageDifference2(nums []int) int {
+    sum := 0
+    for _, v := range nums {
+        sum += v
+    }
+    abs := func(x int) int { if x < 0 { return -x; }; return x; }
+    res, diff, leftSum, rightSum, rightAvg, n := 0, 0, 0, 0, 0, len(nums)
+    for i, v := range nums {
+        leftSum += v
+        rightSum = sum - leftSum
+        if i == n - 1 {
+            rightAvg = 0
+        } else {
+            rightAvg = (rightSum / (n - i - 1))
+        }
+        d := abs((leftSum / (i + 1)) - rightAvg)
+        if i == 0 {
+            diff = d
+        }
+        if d < diff {
+            res, diff = i, d
+        }
+    }
+    return res
+}
+
 func main() {
     // Example 1:
     // Input: nums = [2,5,3,9,5,3]
@@ -108,6 +134,16 @@ func main() {
     // The average difference of index 0 is: |0 / 1 - 0| = |0 - 0| = 0.
     fmt.Println(minimumAverageDifference([]int{0})) // 0
 
+    fmt.Println(minimumAverageDifference([]int{1,2,3,4,5,6,7,8,9})) // 0
+    fmt.Println(minimumAverageDifference([]int{9,8,7,6,5,4,3,2,1})) // 1
+
     fmt.Println(minimumAverageDifference1([]int{2,5,3,9,5,3})) // 3
     fmt.Println(minimumAverageDifference1([]int{0})) // 0
+    fmt.Println(minimumAverageDifference1([]int{1,2,3,4,5,6,7,8,9})) // 0
+    fmt.Println(minimumAverageDifference1([]int{9,8,7,6,5,4,3,2,1})) // 1
+
+    fmt.Println(minimumAverageDifference2([]int{2,5,3,9,5,3})) // 3
+    fmt.Println(minimumAverageDifference2([]int{0})) // 0
+    fmt.Println(minimumAverageDifference2([]int{1,2,3,4,5,6,7,8,9})) // 0
+    fmt.Println(minimumAverageDifference2([]int{9,8,7,6,5,4,3,2,1})) // 1
 }
