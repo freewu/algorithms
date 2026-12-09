@@ -2178,6 +2178,7 @@
 [4134. K-Step Array Simulation](./leetcode/4134-KStepArraySimulation.go)   
 [4136. Minimum Operations to Make Array Palindromic](./leetcode/4136-MinimumOperationsToMakeArrayPalindromic.go)   
 [4137. Sort Array Using Prefix Reversals II](./leetcode/4137-SortArrayUsingPrefixReversalsII.go)   
+[4138. Minimum Operations to Achieve at Least K Peaks II](./leetcode/4138-MinimumOperationsToAchieveAtLeastKPeaksII.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    
