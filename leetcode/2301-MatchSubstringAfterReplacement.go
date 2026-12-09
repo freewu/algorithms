@@ -62,6 +62,28 @@ func matchReplacement(s string, sub string, mappings [][]byte) bool {
     return false
 }
 
+func matchReplacement1(s string, sub string, mappings [][]byte) bool {
+    var repl [256][256]bool 
+    for _, v := range mappings {
+        repl[v[0]][v[1]] = true
+    }
+    res := false
+    for i := 0; i <= len(s)-len(sub); i++ {
+        ok := true
+        for j := 0; j < len(sub); j++ {
+            if s[i+j] != sub[j] && !repl[sub[j]][s[i+j]] {
+                ok = false
+                break
+            }
+        }
+        if ok {
+            res = true
+            break
+        }
+    }
+    return res
+}
+
 func main() {
     // Example 1:
     // Input: s = "fool3e7bar", sub = "leet", mappings = [["e","3"],["t","7"],["t","8"]]
@@ -81,4 +103,8 @@ func main() {
     // Explanation: Replace the first and second 'e' in sub with '3' and 'd' in sub with 'b'.
     // Now sub = "l33tb" is a substring of s, so we return true.
     fmt.Println(matchReplacement("Fool33tbaR", "leetd", [][]byte{{'e','3'},{'t','7'},{'t','8'},{'d','b'},{'p','b'}})) // true
+
+    fmt.Println(matchReplacement1("fool3e7bar", "leet", [][]byte{{'e','3'},{'t','7'},{'t','8'}})) // true
+    fmt.Println(matchReplacement1("fooleetbar", "f00l", [][]byte{{'o','0'}})) // false
+    fmt.Println(matchReplacement1("Fool33tbaR", "leetd", [][]byte{{'e','3'},{'t','7'},{'t','8'},{'d','b'},{'p','b'}})) // true
 }
