@@ -49,6 +49,7 @@ func canMakeSubsequence(s string, t string) bool {
     return false
 }
 
+// 超出时间限制 990 / 1000
 func canMakeSubsequence1(s string, t string) bool {
     var check func(s, t string, b bool) bool 
     check = func(s, t string, b bool) bool {
@@ -73,6 +74,23 @@ func canMakeSubsequence1(s string, t string) bool {
         return true
     }
     return check(s, t, true)
+}
+
+func canMakeSubsequence2(s string, t string) bool {
+    i, j, n, m := 0, 0, len(s), len(t)
+    if n > m {
+        return false
+    }
+    for k := range len(t) {
+        if j < n && t[k] == s[j] {
+            j++
+        }
+        j = max(j, i+1)
+        if i < n && t[k] == s[i] {
+            i++
+        }
+    }
+    return j >= n
 }
 
 func main() {
@@ -100,4 +118,10 @@ func main() {
     fmt.Println(canMakeSubsequence1("bluefrog", "bluefrog")) // true
     fmt.Println(canMakeSubsequence1("bluefrog", "leetcode")) // false
     fmt.Println(canMakeSubsequence1("bluefrog", "freewu")) // false
+
+    fmt.Println(canMakeSubsequence2("cat", "chat")) // true
+    fmt.Println(canMakeSubsequence2("plane", "apple")) // false
+    fmt.Println(canMakeSubsequence2("bluefrog", "bluefrog")) // true
+    fmt.Println(canMakeSubsequence2("bluefrog", "leetcode")) // false
+    fmt.Println(canMakeSubsequence2("bluefrog", "freewu")) // false
 }
