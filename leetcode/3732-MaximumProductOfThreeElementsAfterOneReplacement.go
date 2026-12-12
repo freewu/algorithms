@@ -53,6 +53,16 @@ func maxProduct(nums []int) int64 {
     return int64(mx1) * int64(mx2) * 1e5
 }
 
+func maxProduct1(nums []int) int64 {
+    res, mx := 0, 0
+    for _, v := range nums {
+        v = max(v, -v)
+        res = max(res, v * mx)
+        mx = max(mx, v)
+    }
+    return int64(res) * 100_000
+}
+
 func main() {
     // Example 1:
     // Input: nums = [-5,7,0]
@@ -78,5 +88,11 @@ func main() {
     fmt.Println(maxProduct([]int{0,10,0})) // 0 
 
     fmt.Println(maxProduct([]int{1,2,3,4,5,6,7,8,9})) // 7200000
-    fmt.Println(maxProduct([]int{9,8,7,6,5,4,3,2,1})) // 0
+    fmt.Println(maxProduct([]int{9,8,7,6,5,4,3,2,1})) // 7200000
+
+    fmt.Println(maxProduct1([]int{-5,7,0})) // 3500000
+    fmt.Println(maxProduct1([]int{-4,-2,-1,-3})) // 1200000
+    fmt.Println(maxProduct1([]int{0,10,0})) // 0 
+    fmt.Println(maxProduct1([]int{1,2,3,4,5,6,7,8,9})) // 7200000
+    fmt.Println(maxProduct1([]int{9,8,7,6,5,4,3,2,1})) // 7200000
 }
