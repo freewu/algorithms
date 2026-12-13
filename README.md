@@ -2180,6 +2180,7 @@
 [4137. Sort Array Using Prefix Reversals II](./leetcode/4137-SortArrayUsingPrefixReversalsII.go)   
 [4138. Minimum Operations to Achieve at Least K Peaks II](./leetcode/4138-MinimumOperationsToAchieveAtLeastKPeaksII.go)   
 [4139. Longest Subsequence With Prime Differences I](./leetcode/4139-LongestSubsequenceWithPrimeDifferencesI.go)   
+[4141. Longest Subsequence With Prime Differences II](./leetcode/4141-LongestSubsequenceWithPrimeDifferencesII.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    
