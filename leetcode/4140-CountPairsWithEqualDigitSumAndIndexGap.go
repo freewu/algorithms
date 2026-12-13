@@ -1,0 +1,96 @@
+package main
+
+// 4140. Count Pairs With Equal Digit Sum and Index Gap
+// You are given an integer array nums of length n and an integer d.
+
+// A pair of indices (i, j) is valid if:
+//     1. 0 <= i < j < n
+//     2. j - i >= d
+//     3. The sum of digits of nums[i] equals the sum of digits of nums[j].
+
+// Return the number of valid pairs.
+
+// Example 1:
+// Input: nums = [12,21,30,3], d = 1
+// Output: 6
+// Explanation:
+// The digit sums of the elements in nums are [3, 3, 3, 3].
+// A pair of indices (i, j) is valid if both elements have the same digit sum and j - i >= 1.
+// The valid pairs are:
+//     For i = 0: (0, 1), (0, 2), (0, 3)
+//     For i = 1: (1, 2), (1, 3)
+//     For i = 2: (2, 3)
+// Therefore, the answer is 6.
+
+// Example 2:
+// Input: nums = [13,23,5,31], d = 2
+// Output: 1
+// Explanation:
+// The digit sums of the elements in nums are [4, 5, 5, 4].
+// A pair of indices (i, j) is valid if both elements have the same digit sum and j - i >= 2.
+// The only valid pair is (0, 3). Therefore, the answer is 1.
+
+// Example 3:
+// Input: nums = [5], d = 1
+// Output: 0
+// Explanation:
+// Since the array contains only one element, no pair of indices (i, j) can satisfy 0 <= i < j < n.
+// Therefore, the answer is 0.
+
+// Constraints:
+//     1 <= n == nums.length <= 10^{5}
+//     1 <= nums[i] <= 10^{9}
+//     1 <= d <= n
+
+import "fmt"
+
+func countPairs(nums []int, d int) int64 {
+    // count := map[int]int{} // 改成数组更快
+    res, count := int64(0), [82]int{} // 数位和最多 9 个 9
+    for j, x := range nums {
+        s := 0
+        for ; x > 0; x /= 10 {
+            s += x % 10
+        }
+        if j >= d {
+            count[nums[j-d]]++
+            // 此时 count 包含 [0, j - d] 中的所有数位和
+            res += int64(count[s])
+        }
+        nums[j] = s // 保存数位和，避免重复计算
+    }
+    return res
+}
+
+func main() {
+    // Example 1:
+    // Input: nums = [12,21,30,3], d = 1
+    // Output: 6
+    // Explanation:
+    // The digit sums of the elements in nums are [3, 3, 3, 3].
+    // A pair of indices (i, j) is valid if both elements have the same digit sum and j - i >= 1.
+    // The valid pairs are:
+    //     For i = 0: (0, 1), (0, 2), (0, 3)
+    //     For i = 1: (1, 2), (1, 3)
+    //     For i = 2: (2, 3)
+    // Therefore, the answer is 6.
+    fmt.Println(countPairs([]int{12,21,30,3}, 1)) // 6
+    // Example 2:
+    // Input: nums = [13,23,5,31], d = 2
+    // Output: 1
+    // Explanation:
+    // The digit sums of the elements in nums are [4, 5, 5, 4].
+    // A pair of indices (i, j) is valid if both elements have the same digit sum and j - i >= 2.
+    // The only valid pair is (0, 3). Therefore, the answer is 1.
+    fmt.Println(countPairs([]int{13,23,5,31}, 2)) // 1
+    // Example 3:
+    // Input: nums = [5], d = 1
+    // Output: 0
+    // Explanation:
+    // Since the array contains only one element, no pair of indices (i, j) can satisfy 0 <= i < j < n.
+    // Therefore, the answer is 0.  
+    fmt.Println(countPairs([]int{5}, 1)) // 0
+
+    fmt.Println(countPairs([]int{1,2,3,4,5,6,7,8,9}, 1)) // 0
+    fmt.Println(countPairs([]int{9,8,7,6,5,4,3,2,1}, 1)) // 0
+}
