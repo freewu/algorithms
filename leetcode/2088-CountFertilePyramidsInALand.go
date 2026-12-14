@@ -115,6 +115,39 @@ func countPyramids1(grid [][]int) int {
     return res
 }
 
+func countPyramids2(grid [][]int) int {
+    res, m, n := 0, len(grid), len(grid[0])
+    f := make([][]int, m)
+    for i := range f {
+        f[i] = make([]int, n)
+    }
+    for i := m - 1; i >= 0; i-- {
+        for j := 0; j < n; j++ {
+            if grid[i][j] == 0 {
+                f[i][j] = -1
+            } else if i == m-1 || j == 0 || j == n-1 {
+                f[i][j] = 0
+            } else {
+                f[i][j] = min(f[i+1][j-1], min(f[i+1][j], f[i+1][j+1])) + 1
+                res += f[i][j]
+            }
+        }
+    }
+    for i := 0; i < m; i++ {
+        for j := 0; j < n; j++ {
+            if grid[i][j] == 0 {
+                f[i][j] = -1
+            } else if i == 0 || j == 0 || j == n-1 {
+                f[i][j] = 0
+            } else {
+                f[i][j] = min(f[i-1][j-1], min(f[i-1][j], f[i-1][j+1])) + 1
+                res += f[i][j]
+            }
+        }
+    }
+    return res
+}
+
 func main() {
     // Example 1:
     // <img src="https://assets.leetcode.com/uploads/2021/12/22/1.JPG" />
@@ -171,4 +204,8 @@ func main() {
         {0,1,0,0,1},
     }
     fmt.Println(countPyramids1(gird13)) // 13
+    
+    fmt.Println(countPyramids2(gird11)) // 2
+    fmt.Println(countPyramids2(gird12)) // 2
+    fmt.Println(countPyramids2(gird13)) // 13
 }
