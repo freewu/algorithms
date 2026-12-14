@@ -55,6 +55,7 @@ package main
 //     grid[i][j] is either 0 or 1.
 
 import "fmt"
+import "math/bits"
 
 func countPyramids(grid [][]int) int {
     min := func (x, y int) int { if x < y { return x; }; return y; }
@@ -148,6 +149,89 @@ func countPyramids2(grid [][]int) int {
     return res
 }
 
+func countPyramids3(grid [][]int) int {
+    n, m := len(grid), len(grid[0])
+    if n < 2 || m < 3 {
+        return 0
+    }
+    bitset := func(grid [][]int, n, m int) int {
+        rows, rev := make([]uint64, n), make([]uint64, n)
+        // Pack forward and reversed bitmasks in a single pass
+        for i := 0; i < n; i++ {
+            var mask uint64
+            row := grid[i][:m]
+            for j, v := range row {
+                if v != 0 {
+                    mask |= 1 << j
+                }
+            }
+            rows[i] = mask
+            rev[n-1-i] = mask
+        }
+        run := func(dp []uint64) (total int) {
+            for length := n - 1; length > 0; length-- {
+                found := 0
+                for i := 0; i < length; i++ {
+                    b := dp[i+1]
+                    dp[i] &= b & (b << 1) & (b >> 1)
+                    found += bits.OnesCount64(dp[i])
+                }
+                if found == 0 {
+                    break
+                }
+                total += found
+            }
+            return total
+        }
+        return run(rows) + run(rev)
+    }
+    calcDp := func(grid [][]int, n, m int) int {
+        dp := [2][]int{make([]int, m), make([]int, m)}
+        res := 0
+        for i := 0; i < n; i++ {
+            curr, prev := dp[i&1], dp[(i-1)&1]
+            row := grid[i][:m]
+            for j, c := 0, 0; j < m; j++ {
+                if row[j] != 0 {
+                    c++
+                    v := 1
+                    if i > 0 && j > 0 {
+                        v = min((c+1)/2, 1+prev[j-1])
+                    }
+                    curr[j] = v
+                    res += v - 1
+                } else {
+                    curr[j] = 0
+                    c = 0
+                }
+            }
+        }
+        for i := n - 1; i >= 0; i-- {
+            curr, next := dp[i&1], dp[(i+1)&1]
+            row := grid[i][:m]
+            for j, c := 0, 0; j < m; j++ {
+                if row[j] != 0 {
+                    c++
+                    v := 1
+                    if i < n-1 && j > 0 {
+                        v = min((c+1)/2, 1+next[j-1])
+                    }
+                    curr[j] = v
+                    res += v - 1
+                } else {
+                    curr[j] = 0
+                    c = 0
+                }
+            }
+        }
+        return res
+    }
+    if m < 64 {
+        return bitset(grid, n, m)
+    }
+    return calcDp(grid, n, m)
+}
+
 func main() {
     // Example 1:
     // <img src="https://assets.leetcode.com/uploads/2021/12/22/1.JPG" />
@@ -208,4 +292,8 @@ func main() {
     fmt.Println(countPyramids2(gird11)) // 2
     fmt.Println(countPyramids2(gird12)) // 2
     fmt.Println(countPyramids2(gird13)) // 13
+
+    fmt.Println(countPyramids3(gird11)) // 2
+    fmt.Println(countPyramids3(gird12)) // 2
+    fmt.Println(countPyramids3(gird13)) // 13
 }
