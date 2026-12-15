@@ -44,34 +44,95 @@ package main
 
 import "fmt"
 
-func findFarmland(a [][]int) [][]int {
-    res, n, m := [][]int{}, len(a), len(a[0])
-    for x, row := range a {
+func findFarmland(land [][]int) [][]int {
+    res, n, m := [][]int{}, len(land), len(land[0])
+    for x, row := range land {
         for y, col := range row {
             // 判断是否为矩形左上角，需要满足三个条件：
             //     元素值为 1
             //     左边是边界或者是 0
             //     上边是边界或者是 0
-            if col == 0 || y > 0 && row[y-1] == 1 || x > 0 && a[x-1][y] == 1 {
+            if col == 0 || y > 0 && row[y-1] == 1 || x > 0 && land[x-1][y] == 1 {
                 continue
             }
             // 遍历找到矩形的右边界和下边界
             ii := x
-            for ; ii + 1 < n && a[ii + 1][y] == 1; ii++ {}
+            for ; ii + 1 < n && land[ii + 1][y] == 1; ii++ {}
             jj := y
-            for ; jj + 1 < m && a[ii][jj + 1] == 1; jj++ {}
+            for ; jj + 1 < m && land[ii][jj + 1] == 1; jj++ {}
             res = append(res, []int{x, y, ii, jj})
         }
     }
     return res
 }
 
+// dfs
+func findFarmland1(land [][]int) [][]int {
+    visited, res, arr := make([][]bool, len(land)), make([][]int, 0), []int{}
+    for i := 0; i < len(land); i++ {
+        visited[i] = make([]bool, len(land[i]))
+    }
+    var dfs func(land [][]int, visited [][]bool, i, j int, arr *[]int)
+    dfs = func (land [][]int, visited [][]bool, i, j int, arr *[]int) {
+        row, col := len(land), len(land[0])
+        if i < 0 || i >= row || j < 0 || j >= col {
+            return
+        }
+        if visited[i][j] || land[i][j] == 0 {
+            return
+        }
+        visited[i][j] = true
+        land[i][j] = 0
+        if *arr == nil {
+            *arr = append(*arr, i, j, i, j)
+        } else {
+            if (*arr)[2] < i || (*arr)[3] < j {
+                (*arr)[2] = i
+                (*arr)[3] = j
+            }
+        }
+        dfs(land, visited, i+1, j, arr)
+        dfs(land, visited, i, j+1, arr)
+    }
+    for i := 0; i < len(land); i++ {
+        arr = nil
+        for j := 0; j < len(land[i]); j++ {
+            if !visited[i][j] && land[i][j] == 1 {
+                dfs(land, visited, i, j, &arr)
+                if arr != nil{
+                    res = append(res, arr)
+                }
+                arr = nil
+            }
+        }
+    }
+    return res
+}
+
 func main() {
+    // Example 1:
+    // <img src="https://assets.leetcode.com/uploads/2021/07/27/screenshot-2021-07-27-at-12-23-15-copy-of-diagram-drawio-diagrams-net.png" />
+    // Input: land = [[1,0,0],[0,1,1],[0,1,1]]
+    // Output: [[0,0,0,0],[1,1,2,2]]
+    // Explanation:
     // The first group has a top left corner at land[0][0] and a bottom right corner at land[0][0].
     // The second group has a top left corner at land[1][1] and a bottom right corner at land[2][2].
     fmt.Println(findFarmland([][]int{{1,0,0},{0,1,1},{0,1,1}})) // [[0,0,0,0],[1,1,2,2]]
+    // Example 2:
+    // <img src="https://assets.leetcode.com/uploads/2021/07/27/screenshot-2021-07-27-at-12-30-26-copy-of-diagram-drawio-diagrams-net.png" />
+    // Input: land = [[1,1],[1,1]]
+    // Output: [[0,0,1,1]]
+    // Explanation:
     // The first group has a top left corner at land[0][0] and a bottom right corner at land[1][1].
     fmt.Println(findFarmland([][]int{{1,1},{1,1}})) // [[0,0,1,1]]
+    // Example 3:
+    // Input: land = [[0]]
+    // Output: []
+    // Explanation:
     // There are no groups of farmland.
     fmt.Println(findFarmland([][]int{{0}})) // []
+
+    fmt.Println(findFarmland1([][]int{{1,0,0},{0,1,1},{0,1,1}})) // [[0,0,0,0],[1,1,2,2]]
+    fmt.Println(findFarmland1([][]int{{1,1},{1,1}})) // [[0,0,1,1]]
+    fmt.Println(findFarmland1([][]int{{0}})) // []
 }
