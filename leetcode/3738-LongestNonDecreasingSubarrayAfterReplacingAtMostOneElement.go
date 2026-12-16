@@ -89,6 +89,33 @@ func longestSubarray1(nums []int) int {
     return res
 }
 
+func longestSubarray2(nums []int) int {
+    canJoin := func(nums []int, i, l, prevl int) bool {
+        j := i - l - 2
+        return 1 < l && 1 < prevl && (nums[j] <= nums[j+2] || nums[j+1] <= nums[j+3])
+    }
+    chooseMax := func(res int, nums []int, i, l, prevl int) int {
+        res = max(res, l+1)
+        if canJoin(nums, i, l, prevl) {
+            return max(res, l+prevl)
+        }
+        return res
+    }
+    l, prevl, res := 1, 0, 0
+    for i := 1; i < len(nums); i++ {
+        if nums[i-1] <= nums[i] {
+            l++
+        } else {
+            res = chooseMax(res, nums, i, l, prevl)
+            l, prevl = 1, l
+        }
+    }
+    if l == len(nums) {
+        return l
+    }
+    return chooseMax(res, nums, len(nums), l, prevl)
+}
+
 func main() {
     // Example 1:
     // Input: nums = [1,2,3,1,2]
@@ -111,4 +138,9 @@ func main() {
     fmt.Println(longestSubarray1([]int{2,2,2,2,2})) // 5
     fmt.Println(longestSubarray1([]int{1,2,3,4,5,6,7,8,9})) // 9
     fmt.Println(longestSubarray1([]int{9,8,7,6,5,4,3,2,1})) // 2
+
+    fmt.Println(longestSubarray2([]int{1,2,3,1,2})) // 4
+    fmt.Println(longestSubarray2([]int{2,2,2,2,2})) // 5
+    fmt.Println(longestSubarray2([]int{1,2,3,4,5,6,7,8,9})) // 9
+    fmt.Println(longestSubarray2([]int{9,8,7,6,5,4,3,2,1})) // 2
 }
