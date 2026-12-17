@@ -124,6 +124,28 @@ func longestArithmetic1(nums []int) int {
     return res
 }
 
+func longestArithmetic2(nums []int) int {
+    res, diff, extra := 2, 0, 1
+    for l, r, p1, p2, p3 := 0, 1, 1, 0, 0; r < len(nums); r++ {
+        if x := nums[r] - nums[r-1]; x != diff {
+            diff, l, extra = x, r-1, 1
+            if l >= 2 && nums[l]-nums[l-2] == 2*diff {
+                extra = 2
+                if l >= 3 && nums[l-2]-nums[l-3] == diff {
+                    extra = p3 + 1
+                }
+            }
+        }
+        curr := r - l + 1
+        res = max(res, curr+extra)
+        if p2+2 > res && nums[r]-nums[r-2] == 2*(nums[r-2]-nums[r-3]) {
+            res = p2 + 2
+        }
+        p1, p2, p3 = curr, p1, p2
+    }
+    return min(res, len(nums))
+}
+
 func main() {
     // Example 1:
     // Input: nums = [9,7,5,10,1]
@@ -147,4 +169,9 @@ func main() {
     fmt.Println(longestArithmetic1([]int{1,2,6,7})) // 3
     fmt.Println(longestArithmetic1([]int{1,2,3,4,5,6,7,8,9})) // 9
     fmt.Println(longestArithmetic1([]int{9,8,7,6,5,4,3,2,1})) // 9
+
+    fmt.Println(longestArithmetic2([]int{9,7,5,10,1})) // 5
+    fmt.Println(longestArithmetic2([]int{1,2,6,7})) // 3
+    fmt.Println(longestArithmetic2([]int{1,2,3,4,5,6,7,8,9})) // 9
+    fmt.Println(longestArithmetic2([]int{9,8,7,6,5,4,3,2,1})) // 9
 }
