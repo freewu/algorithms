@@ -108,6 +108,36 @@ func minimumCost1(nums []int, cost []int, k int) int64 {
     return dp[n -1 ]
 }
 
+type Vec struct{ x, y int }
+
+func (a Vec) sub(b Vec) Vec { return Vec{ a.x - b.x, a.y - b.y } }
+func (a Vec) det(b Vec) int { return a.x * b.y - a.y * b.x }
+func (a Vec) dot(b Vec) int { return a.x * b.x + a.y * b.y }
+
+func minimumCost2(nums, cost []int, k int) int64 {
+    totalCost := 0
+    for _, v := range cost {
+        totalCost += v
+    }
+    q := []Vec{{}}
+    sumNum, sumCost := 0, 0
+    for i, v := range nums {
+        sumNum += v
+        sumCost += cost[i]
+        p := Vec{ -sumNum - k, 1 }
+        for len(q) > 1 && p.dot(q[0]) >= p.dot(q[1]) {
+            q = q[1:]
+        }
+        p = Vec{sumCost, p.dot(q[0]) + sumNum * sumCost + k * totalCost}
+        // 保持 q 中的点按x坐标递增
+        for len(q) > 1 && q[len(q)-1].sub(q[len(q)-2]).det(p.sub(q[len(q)-1])) <= 0 {
+            q = q[:len(q)-1]
+        }
+        q = append(q, p)
+    }
+    return int64(q[len(q)-1].y)
+}
+
 func main() {
     // Example 1:
     // Input: nums = [3,1,4], cost = [4,6,6], k = 1
@@ -138,4 +168,11 @@ func main() {
     fmt.Println(minimumCost1([]int{1,2,3,4,5,6,7,8,9}, []int{9,8,7,6,5,4,3,2,1}, 1)) // 642
     fmt.Println(minimumCost1([]int{9,8,7,6,5,4,3,2,1}, []int{1,2,3,4,5,6,7,8,9}, 1)) // 1901
     fmt.Println(minimumCost1([]int{9,8,7,6,5,4,3,2,1}, []int{9,8,7,6,5,4,3,2,1}, 1)) // 1320
+
+    fmt.Println(minimumCost2([]int{3,1,4}, []int{4,6,6}, 1)) // 110
+    fmt.Println(minimumCost2([]int{4,8,5,1,14,2,2,12,1}, []int{7,2,8,4,2,2,1,1,2}, 7)) // 985
+    fmt.Println(minimumCost2([]int{1,2,3,4,5,6,7,8,9}, []int{1,2,3,4,5,6,7,8,9}, 1)) // 1350
+    fmt.Println(minimumCost2([]int{1,2,3,4,5,6,7,8,9}, []int{9,8,7,6,5,4,3,2,1}, 1)) // 642
+    fmt.Println(minimumCost2([]int{9,8,7,6,5,4,3,2,1}, []int{1,2,3,4,5,6,7,8,9}, 1)) // 1901
+    fmt.Println(minimumCost2([]int{9,8,7,6,5,4,3,2,1}, []int{9,8,7,6,5,4,3,2,1}, 1)) // 1320
 }
