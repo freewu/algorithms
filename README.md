@@ -3744,6 +3744,7 @@
 [4108. Minimum Cost to Make Red Nodes Connected](./leetcode/4108-MinimumCostToMakeRedNodesConnected.go)   
 [4122. Earliest Signal Activation Times](./leetcode/4122-EarliestSignalActivationTimes.go)   
 [4135. Minimum Steps to Target Cell](./leetcode/4135-MinimumStepsToTargetCell.go)   
+[4146. Maximum Score With Switching and Decay Penalties I](./leetcode/4146-MaximumScoreWithSwitchingAndDecayPenaltiesI.go)   
 
 # Trie
 [386. Lexicographical Numbers](./leetcode/386-LexicographicalNumbers.go)   
