@@ -2187,6 +2187,7 @@
 [4145. Count Subarrays With Exactly Two Equal Endpoints](./leetcode/4145-CountSubarraysWithExactlyTwoEqualEndpoints.go)   
 [4147. Sum of Subarray Extremum Ratios II](./leetcode/4147-SumofSubarrayExtremumRatiosII.go)   
 [4149. Sum of Subarray Extremum Ratios III](./leetcode/4149-SumofSubarrayExtremumRatiosIII.go)   
+[4150. Count Good Arrays](./leetcode/4150-CountGoodArrays.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    
