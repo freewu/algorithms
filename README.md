@@ -2183,8 +2183,7 @@
 [4140. Count Pairs With Equal Digit Sum and Index Gap](./leetcode/4140-CountPairsWithEqualDigitSumAndIndexGap.go)   
 [4141. Longest Subsequence With Prime Differences II](./leetcode/4141-LongestSubsequenceWithPrimeDifferencesII.go)   
 [4143. Minimum Moves to Reach Target With a Pawn](./leetcode/4143-MinimumMovesToReachTargetWithAPawn.go)   
-
-#4143. Minimum Moves to Reach Target With a Pawn
+[4144. Sum of Subarray Extremum Ratios I](./leetcode/4144-SumofSubarrayExtremumRatiosI.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    
