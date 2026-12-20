@@ -2184,6 +2184,7 @@
 [4141. Longest Subsequence With Prime Differences II](./leetcode/4141-LongestSubsequenceWithPrimeDifferencesII.go)   
 [4143. Minimum Moves to Reach Target With a Pawn](./leetcode/4143-MinimumMovesToReachTargetWithAPawn.go)   
 [4144. Sum of Subarray Extremum Ratios I](./leetcode/4144-SumofSubarrayExtremumRatiosI.go)   
+[4145. Count Subarrays With Exactly Two Equal Endpoints](./leetcode/4145-CountSubarraysWithExactlyTwoEqualEndpoints.go)   
 [4147. Sum of Subarray Extremum Ratios II](./leetcode/4147-SumofSubarrayExtremumRatiosII.go)   
 [4149. Sum of Subarray Extremum Ratios III](./leetcode/4149-SumofSubarrayExtremumRatiosIII.go)   
 
