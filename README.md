@@ -2881,7 +2881,9 @@
 [4105. Repeated String Match II](./leetcode/4105-RepeatedStringMatchII.go)   
 [4106. Find Mismatched Segments Between Two Strings](./leetcode/4106-FindMismatchedSegmentsBetweenTwoStrings.go)   
 [4131. Decrypt the Message](./leetcode/4131-DecryptTheMessage.go)   
-[4142. Smallest Balanced Split Queries](./leetcode/4142-SmallestBalancedSplitQueries.go)
+[4142. Smallest Balanced Split Queries](./leetcode/4142-SmallestBalancedSplitQueries.go)   
+[4148. Total Character Score](./leetcode/4148-TotalCharacterScore.go)   
+
 
 # Dynamic Programming
 [276. Paint Fence](./leetcode/276-PaintFence.go)   
