@@ -58,6 +58,7 @@ package main
 //     The number of consecutive digits in s1 and s2 does not exceed 3.
 
 import "fmt"
+import "unicode"
 
 // // 超出时间限制 97 / 215
 // func possiblyEquals(s1 string, s2 string) bool {
@@ -145,6 +146,138 @@ func possiblyEquals(s1, s2 string) bool {
     return dfs(0, 0, 0)
 }
 
+type Bitset [32]uint64 // ceil(2000/64)
+
+var dp [4 * 41]Bitset // there are at most 3 consecutive digits, so we only need 3+1 rows
+
+func possiblyEquals2(s1 string, s2 string) bool {
+    m, n := len(s1), len(s2)
+    stride := n + 1
+    clear(dp[:4*stride])
+    dp[0][16] = 1
+    for i := range m + 1 {
+        for j := range n + 1 {
+            curr := &dp[(i&3)*stride+j]
+            if *curr == (Bitset{}) {
+                continue // unreachable
+            }
+            switch {
+            // s1 is at a number (letters are > '9'): read it, d += x.
+            // If s2 is at a number too, it is subtracted later, in the next case,
+            // so digit-to-digit needs no direct comparison.
+            case i < m && s1[i] <= '9':
+                // try every prefix of the digit run as one length
+                for x, k := 0, i; k < m && s1[k] <= '9'; k++ {
+                    x = x*10 + int(s1[k]-'0')
+                    down := &dp[((k+1)&3)*stride+j]
+                    q, r := x>>6, x&63 // down |= curr << x
+                    down[q] |= curr[0] << r
+                    for w := q + 1; w < 32; w++ {
+                        down[w] |= curr[w-q]<<r | curr[w-q-1]>>(64-r)
+                    }
+                }
+            // s1 is at a letter or its end, s2 is at a number: read it, d -= x.
+            case j < n && s2[j] <= '9':
+                for x, k := 0, j; k < n && s2[k] <= '9'; k++ {
+                    x = x*10 + int(s2[k]-'0')
+                    right := &dp[(i&3)*stride+k+1]
+                    q, r := x>>6, x&63 // right |= curr >> x
+                    for w := range 31 - q {
+                        right[w] |= curr[w+q]>>r | curr[w+q+1]<<(64-r)
+                    }
+                    right[31-q] |= curr[31] >> r
+                }
+            // Neither side is at a number: each is at a letter or its end.
+            default:
+                // both fully read: match only if the decoded lengths are equal
+                if i == m && j == n {
+                    return curr[16]&1 != 0
+                }
+                // letter-to-digit: s1's letter covers one of s2's wildcards.
+                // Applies to every d < 0 (words 0..15), d becomes d+1.
+                if i < m {
+                    down := &dp[((i+1)&3)*stride+j]
+                    carry := uint64(0)
+                    for k := range 16 {
+                        down[k] |= curr[k]<<1 | carry
+                        carry = curr[k] >> 63
+                    }
+                    down[16] |= carry // d == -1 lands on d == 0
+                }
+                // digit-to-letter: s2's letter covers one of s1's wildcards.
+                // Applies to every d > 0 (words 16..31), d becomes d-1.
+                if j < n {
+                    right := &dp[(i&3)*stride+j+1]
+                    for k := 16; k < 31; k++ {
+                        right[k] |= curr[k]>>1 | curr[k+1]<<63 // d == 0 is shifted out
+                    }
+                    right[31] |= curr[31] >> 1
+                }
+                // letter-to-letter: no pending wildcards (d == 0), so the
+                // two letters must be the same. d stays 0.
+                if i < m && j < n && s1[i] == s2[j] && curr[16]&1 != 0 {
+                    dp[((i+1)&3)*stride+j+1][16] |= 1
+                }
+            }
+            *curr = Bitset{}
+        }
+    }
+    return false
+}
+
+func possiblyEquals1(s1, s2 string) bool {
+    const bias = 999
+    const mx = bias * 2 + 1
+    n, m := len(s1), len(s2)
+    visited := make([][][mx]bool, n+1)
+    for i := range visited {
+        visited[i] = make([][mx]bool, m+1)
+    }
+    var dfs func(int, int, int) bool
+    dfs = func(i, j, d int) bool {
+        if i == n && j == m {
+            return d == 0
+        }
+        if visited[i][j][d+bias] {
+            // 之前访问 (i,j,d) 的时候没有返回 true，那么重复递归也不会返回 true
+            return false
+        }
+        visited[i][j][d+bias] = true
+        // 展开 s1 的数字
+        if i < n && unicode.IsDigit(rune(s1[i])) {
+            x := 0
+            for k := i; k < n && unicode.IsDigit(rune(s1[k])); k++ {
+                x = x*10 + int(s1[k]-'0')
+                if dfs(k+1, j, d+x) {
+                    return true
+                }
+            }
+            return false // 所有展开方式都无法匹配
+        }
+        // 展开 s2 的数字
+        if j < m && unicode.IsDigit(rune(s2[j])) {
+            x := 0
+            for k := j; k < m && unicode.IsDigit(rune(s2[k])); k++ {
+                x = x*10 + int(s2[k]-'0')
+                if dfs(i, k+1, d-x) {
+                    return true
+                }
+            }
+            return false // 所有展开方式都无法匹配
+        }
+        // 现在 s1[i] 和 s2[j] 都是字母
+        if d < 0 { // s2 的一个问号与字母 s1[i] 匹配
+            return i < n && dfs(i+1, j, d+1)
+        }
+        if d > 0 { // s1 的一个问号与字母 s2[j] 匹配
+            return j < m && dfs(i, j+1, d-1)
+        }
+        // 如果一个是字母另一个下标越界，或者两个字母不相等，那么匹配失败
+        return i < n && j < m && s1[i] == s2[j] && dfs(i+1, j+1, 0)
+    }
+    return dfs(0, 0, 0)
+}
+
 func main() {
     // Example 1:
     // Input: s1 = "internationalization", s2 = "i18n"
@@ -181,4 +314,14 @@ func main() {
     fmt.Println(possiblyEquals("a5b", "c5b")) // false
 
     fmt.Println(possiblyEquals("v223u2v84v95v219v748u6u5u18", "32v72u95u354v68v886u7u56v3v4")) // false
+
+    fmt.Println(possiblyEquals2("internationalization", "i18n")) // true
+    fmt.Println(possiblyEquals2("l123e", "44")) // true
+    fmt.Println(possiblyEquals2("a5b", "c5b")) // false
+    fmt.Println(possiblyEquals2("v223u2v84v95v219v748u6u5u18", "32v72u95u354v68v886u7u56v3v4")) // false
+
+    fmt.Println(possiblyEquals1("internationalization", "i18n")) // true
+    fmt.Println(possiblyEquals1("l123e", "44")) // true
+    fmt.Println(possiblyEquals1("a5b", "c5b")) // false
+    fmt.Println(possiblyEquals1("v223u2v84v95v219v748u6u5u18", "32v72u95u354v68v886u7u56v3v4")) // false
 }
