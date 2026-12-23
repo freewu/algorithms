@@ -2189,6 +2189,7 @@
 [4149. Sum of Subarray Extremum Ratios III](./leetcode/4149-SumofSubarrayExtremumRatiosIII.go)   
 [4150. Count Good Arrays](./leetcode/4150-CountGoodArrays.go)   
 [4151. Sum of Subarray Extremum Ratios IV](./leetcode/4151-SumofSubarrayExtremumRatiosIV.go)   
+[4152. Maximum Score With Switching and Decay Penalties II](./leetcode/4152-MaximumScoreWithSwitchingAndDecayPenaltiesII.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    
