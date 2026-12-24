@@ -72,6 +72,9 @@ func main() {
     fmt.Println(bulbSwitch(4)) // 2
     fmt.Println(bulbSwitch(9)) // 3
     fmt.Println(bulbSwitch(16)) // 4
+    fmt.Println(bulbSwitch(1024)) // 32
+    fmt.Println(bulbSwitch(999_999_999)) // 31622
+    fmt.Println(bulbSwitch(1_000_000_000)) // 431622
 
     fmt.Println(bulbSwitch1(3)) // 1
     fmt.Println(bulbSwitch1(0)) // 0
@@ -79,4 +82,7 @@ func main() {
     fmt.Println(bulbSwitch1(4)) // 2
     fmt.Println(bulbSwitch1(9)) // 3
     fmt.Println(bulbSwitch1(16)) // 4
+    fmt.Println(bulbSwitch1(1024)) // 32
+    fmt.Println(bulbSwitch1(999_999_999)) // 31622
+    fmt.Println(bulbSwitch1(1_000_000_000)) // 431622
 }
