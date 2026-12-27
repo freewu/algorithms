@@ -2886,7 +2886,7 @@
 [4131. Decrypt the Message](./leetcode/4131-DecryptTheMessage.go)   
 [4142. Smallest Balanced Split Queries](./leetcode/4142-SmallestBalancedSplitQueries.go)   
 [4148. Total Character Score](./leetcode/4148-TotalCharacterScore.go)   
-
+[4154. Permutation Difference Between Two Strings II](./leetcode/4154-PermutationDifferenceBetweenTwoStringsII.go)
 
 # Dynamic Programming
 [276. Paint Fence](./leetcode/276-PaintFence.go)   
