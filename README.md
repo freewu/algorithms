@@ -3372,6 +3372,7 @@
 [4126. Count Valid K-Distance Strings](./leetcode/4126-CountValidKDistanceStrings.go)   
 [4129. Count K-Products in Range](./leetcode/4129-CountKProductsInRange.go)   
 [4130. Time Needed to Receive Candy](./leetcode/4130-TimeNeededToReceiveCandy.go)   
+[4153. Maximum Reachable Level](./leetcode/4153-MaximumReachableLevel.go)   
 
 # Stack
 [225. Implement Stack using Queues](./leetcode/225-ImplementStackUsingQueues.go)   
