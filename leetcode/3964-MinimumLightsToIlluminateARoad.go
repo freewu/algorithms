@@ -156,6 +156,31 @@ func minLights2(lights []int) int {
     return res
 }
 
+func minLights3(lights []int) int {
+    n := len(lights)
+    for i, v := range lights {
+        if v == 0 {
+            continue
+        }
+        start := max(0, i-v)
+        lights[i] = 0
+        lights[start] = max(lights[start], i+v+1)
+    }
+    res, prev := 0, 0
+    for i, v := range lights {
+        if v > prev {
+            if i > prev {
+                res += int(uint(i - prev + 2) / 3)
+            }
+            prev = v
+        }
+    }
+    if prev < n {
+        res += int(uint(n-prev+2) / 3)
+    }
+    return res
+}
+
 func main() {
     // Example 1:
     // Input: lights = [0,0,0,0]
@@ -190,4 +215,10 @@ func main() {
     fmt.Println(minLights2([]int{1,2,3,4,5,6,7,8,9})) // 0
     fmt.Println(minLights2([]int{9,8,7,6,5,4,3,2,1})) // 0
     fmt.Println(minLights2([]int{0,1,1})) // 0
+
+    fmt.Println(minLights3([]int{0,0,0,0})) // 2
+    fmt.Println(minLights3([]int{0,0,0,2,0})) // 1 
+    fmt.Println(minLights3([]int{1,2,3,4,5,6,7,8,9})) // 0
+    fmt.Println(minLights3([]int{9,8,7,6,5,4,3,2,1})) // 0
+    fmt.Println(minLights3([]int{0,1,1})) // 0
 }
