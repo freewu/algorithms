@@ -49,6 +49,7 @@ package main
 
 import "fmt"
 import "math/bits"
+import "slices"
 
 func maxProfit(n int, edges [][]int, score []int) int {
     prefix := make([]int, n)
@@ -109,6 +110,99 @@ func maxProfit1(n int, edges [][]int, score []int) int {
     return dfs(score, 0, n)
 }
 
+const MX = 22
+
+type State struct{ mask, avail uint32 }
+
+var dp [1 << MX]uint32
+var queue [1 << 10]State
+
+func maxProfit2(n int, edges [][]int, score []int) int {
+    var p, id [MX]int
+    var s [MX]uint32
+    var anc, des, need, succ, cover [MX]uint32
+    // relabel by ascending score
+    for i := range n {
+        p[i] = i
+    }
+    slices.SortFunc(p[:n], func(a, b int) int { 
+        return score[a] - score[b] 
+    })
+    for i, u := range p[:n] {
+        id[u], s[i] = i, uint32(score[u])
+    }
+    // transitive closure
+    for _, e := range edges {
+        anc[id[e[1]]] |= 1 << id[e[0]]
+    }
+    for k := range n {
+        for v := range n {
+            if anc[v]>>k&1 != 0 {
+                anc[v] |= anc[k]
+            }
+        }
+    }
+    for v := range n {
+        for m := anc[v]; m != 0; m &= m - 1 {
+            des[bits.TrailingZeros32(m)] |= 1 << v
+        }
+    }
+    // dominance: force i before j (tests use the original closure only)
+    for j := range n {
+        need[j] = anc[j]
+        for i := range j {
+            if anc[i]&^anc[j] == 0 && des[j]&^des[i] == 0 {
+                need[j] |= 1 << i
+            }
+        }
+    }
+    // successors, then transitive reduction
+    var start uint32
+    for v := range n {
+        if need[v] == 0 {
+            start |= 1 << v
+        }
+        for m := need[v]; m != 0; m &= m - 1 {
+            succ[bits.TrailingZeros32(m)] |= 1 << v
+        }
+    }
+    for v := range n {
+        cover[v] = succ[v]
+        for m := succ[v]; m != 0; m &= m - 1 {
+            cover[v] &^= succ[bits.TrailingZeros32(m)]
+        }
+    }
+    queue[0] = State{0, start}
+    tail := 1
+    for head := 0; head < tail; head++ {
+        curr := queue[head]
+        pos := uint32(bits.OnesCount32(curr.mask) + 1)
+        base := dp[curr.mask]
+        for a := curr.avail; a != 0; a &= a - 1 {
+            v := bits.TrailingZeros32(a)
+            next := curr.mask | 1<<v
+            val := base + s[v]*pos
+            if dp[next] == 0 {
+                av := curr.avail &^ (1 << v)
+                for m := cover[v]; m != 0; m &= m - 1 {
+                    w := bits.TrailingZeros32(m)
+                    if need[w]&^next == 0 {
+                        av |= 1 << w
+                    }
+                }
+                queue[tail] = State{next, av}
+                tail++
+            }
+            dp[next] = max(dp[next], val)
+        }
+    }
+    res := int(dp[1<<n-1])
+    for _, st := range queue[:tail] {
+        dp[st.mask] = 0
+    }
+    return res
+}
+
 func main() {
     // Example 1:
     // Input: n = 2, edges = [[0,1]], score = [2,3]
@@ -136,4 +230,7 @@ func main() {
 
     fmt.Println(maxProfit1(2, [][]int{{0,1}}, []int{2,3})) // 8
     fmt.Println(maxProfit1(3, [][]int{{0,1},{0,2}}, []int{1,6,3})) // 25
+
+    fmt.Println(maxProfit2(2, [][]int{{0,1}}, []int{2,3})) // 8
+    fmt.Println(maxProfit2(3, [][]int{{0,1},{0,2}}, []int{1,6,3})) // 25
 }
