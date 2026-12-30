@@ -68,6 +68,23 @@ func kthDistinct1(arr []string, k int) string {
     return ""
 }
 
+func kthDistinct2(arr []string, k int) string {
+    mp := make(map[string]int)
+    for i := 0; i < len(arr); i++ {
+        mp[arr[i]]++
+    }
+    count :=0
+    for i := 0; i < len(arr); i++ {
+        if mp[arr[i]] == 1 {    
+            count++ 
+            if count == k {
+                return arr[i]
+            }
+        }
+    }
+    return ""
+}
+
 func main() {
     // Example 1:
     // Input: arr = ["d","b","c","b","c","a"], k = 2
@@ -94,4 +111,8 @@ func main() {
     fmt.Println(kthDistinct1([]string{ "d","b","c","b","c","a" },2)) // a
     fmt.Println(kthDistinct1([]string{ "aaa","aa","a" }, 1)) // aaa
     fmt.Println(kthDistinct1([]string{ "a","b","a" }, 3)) // " "
+
+    fmt.Println(kthDistinct2([]string{ "d","b","c","b","c","a" },2)) // a
+    fmt.Println(kthDistinct2([]string{ "aaa","aa","a" }, 1)) // aaa
+    fmt.Println(kthDistinct2([]string{ "a","b","a" }, 3)) // " "
 }
