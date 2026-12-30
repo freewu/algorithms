@@ -2192,6 +2192,7 @@
 [4152. Maximum Score With Switching and Decay Penalties II](./leetcode/4152-MaximumScoreWithSwitchingAndDecayPenaltiesII.go)   
 [4155. Number of Subarrays With Bitwise AND Equal to GCD I](./leetcode/4155-NumberofSubarraysWithBitwiseANDEqualtoGCDI.go)   
 [4156. Number of Subarrays With Bitwise AND Equal to GCD II](./leetcode/4156-NumberofSubarraysWithBitwiseANDEqualtoGCDII.go)   
+[4157. Maximum Length of Stable Subarray After One Swap](./leetcode/4157-MaximumLengthofStableSubarrayAfterOneSwap.go)   
 
 # String
 [3. Longest Substring Without Repeating Characters](./leetcode/3-LongestSubstringWithoutRepeatingCharacters.go)    
