@@ -118,6 +118,11 @@ func main() {
     // Output: 5.00000
     fmt.Println(findMaxAverage([]int{5}, 1)) // 5.00000
 
+    fmt.Println(findMaxAverage([]int{1,2,3,4,5,6,7,8,9}, 1)) // 9.00000
+    fmt.Println(findMaxAverage([]int{9,8,7,6,5,4,3,2,1}, 1)) // 9.00000
+
     fmt.Println(findMaxAverage1([]int{1,12,-5,-6,50,3}, 4)) // 12.75000
     fmt.Println(findMaxAverage1([]int{5}, 1)) // 5.00000
+    fmt.Println(findMaxAverage1([]int{1,2,3,4,5,6,7,8,9}, 1)) // 9.00000
+    fmt.Println(findMaxAverage1([]int{9,8,7,6,5,4,3,2,1}, 1)) // 9.00000
 }
