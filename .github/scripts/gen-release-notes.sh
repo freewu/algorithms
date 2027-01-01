@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # 生成发布里程碑的 Release Notes：
 # 对比当前标签与上一个里程碑标签，按目录汇总本次里程碑的文件变更。
-# 依赖环境变量 GITHUB_REF_NAME（GitHub Actions 在 tag push 时自动注入）。
+# 标签取自 RELEASE_TAG（优先）或 GITHUB_REF_NAME（tag push 时由 GitHub Actions 注入）。
 set -euo pipefail
 
-TAG="${GITHUB_REF_NAME:?GITHUB_REF_NAME is required}"
+TAG="${RELEASE_TAG:-${GITHUB_REF_NAME:-}}"
+if [[ -z "${TAG}" ]]; then
+    echo "错误：未指定标签（请设置 RELEASE_TAG 或 GITHUB_REF_NAME）" >&2
+    exit 1
+fi
 MAX_PER_DIR="${RELEASE_NOTES_MAX_PER_DIR:-50}"
 
 if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then

@@ -1,12 +1,16 @@
 name: release
 
-# 推送里程碑标签即触发发布：
-# 1) 将仓库内容打包为 zip 并作为 release asset 上传；
-# 2) 汇总本次里程碑相对上一里程碑的变更写入 release notes。
+# 发布里程碑：
+# 1) 推送里程碑标签（tags: ["*"]）时立即发布；
+# 2) 每年 12-31 23:00（Asia/Shanghai，即 15:00 UTC）自动创建并推送 v{year} 标签后发布。
+# 发布内容：将仓库内容打包为 zip 作为 release asset 上传，并把相对上一里程碑的变更汇总写入 release notes。
 on:
   push:
     tags:
       - "*"
+  schedule:
+    # UTC 15:00 = 北京时间 23:00；此时 UTC 与东八区同年，v{year} 的年份不会产生歧义
+    - cron: "0 15 31 12 *"
 
 permissions:
   contents: write
@@ -20,26 +24,64 @@ jobs:
         with:
           fetch-depth: 0 # 需要完整的提交历史与标签用于对比上一里程碑
 
-      - name: 打包仓库为 zip
+      - name: 确定（并按需创建）里程碑标签
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          tag="${GITHUB_REF_NAME}"
-          zip="algorithms-${tag}.zip"
-          git archive --format=zip --prefix="algorithms-${tag}/" -o "${zip}" "${tag}"
+          if [[ "${GITHUB_EVENT_NAME}" == "schedule" ]]; then
+            tag="v$(date -u +%Y)"
+          else
+            tag="${GITHUB_REF_NAME}"
+          fi
+          echo "RELEASE_TAG=${tag}" >> "$GITHUB_ENV"
+
+          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+            echo "标签 ${tag} 已存在，直接使用"
+          elif [[ "${GITHUB_EVENT_NAME}" == "schedule" ]]; then
+            git tag "${tag}"
+            git push origin "${tag}"
+            echo "已创建并推送标签 ${tag}"
+          else
+            echo "错误：标签 ${tag} 不存在" >&2
+            exit 1
+          fi
+
+      - name: 检查是否已发布
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Release ${RELEASE_TAG} 已存在，跳过重复发布"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 打包仓库为 zip
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          zip="algorithms-${RELEASE_TAG}.zip"
+          git archive --format=zip --prefix="algorithms-${RELEASE_TAG}/" -o "${zip}" "${RELEASE_TAG}"
           echo "ZIP=${zip}" >> "$GITHUB_ENV"
           ls -lh "${zip}"
 
       - name: 生成 Release Notes
+        if: steps.check.outputs.skip != 'true'
         run: |
           set -euo pipefail
           bash .github/scripts/gen-release-notes.sh > release-notes.md
           cat release-notes.md
 
       - name: 创建 GitHub Release
+        if: steps.check.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release create "${GITHUB_REF_NAME}" "${ZIP}" \
-            --title "${GITHUB_REF_NAME}" \
+          gh release create "${RELEASE_TAG}" "${ZIP}" \
+            --title "${RELEASE_TAG}" \
             --notes-file release-notes.md
