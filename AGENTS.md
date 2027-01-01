@@ -18,7 +18,7 @@ git tag <里程碑版本号>
 
 ### 定时发布
 
-- `.github/workflows/release.yml` 配置了 `cron: "0 15 31 12 *"`（UTC 15:00 = 北京时间 23:00）：
+- `.github/workflows/release.yml` 配置了 `cron: "0 23 31 12 *"`（每年 12-31 23:00 UTC）：
   每年 12-31 23:00 自动创建并推送 `v{year}` 标签（如 `v2027`），并生成对应的 GitHub Release（zip 资产 + release notes）。
 - 定时任务仅在默认分支 `master` 上生效；若目标标签或 Release 已存在则跳过，保持幂等。
 

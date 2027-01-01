@@ -2,15 +2,15 @@ name: release
 
 # 发布里程碑：
 # 1) 推送里程碑标签（tags: ["*"]）时立即发布；
-# 2) 每年 12-31 23:00（Asia/Shanghai，即 15:00 UTC）自动创建并推送 v{year} 标签后发布。
+# 2) 每年 12-31 23:00 UTC 自动创建并推送 v{year} 标签后发布。
 # 发布内容：将仓库内容打包为 zip 作为 release asset 上传，并把相对上一里程碑的变更汇总写入 release notes。
 on:
   push:
     tags:
       - "*"
   schedule:
-    # UTC 15:00 = 北京时间 23:00；此时 UTC 与东八区同年，v{year} 的年份不会产生歧义
-    - cron: "0 15 31 12 *"
+    # 每年 12-31 23:00 UTC；v{year} 取 UTC 年份
+    - cron: "0 23 31 12 *"
 
 permissions:
   contents: write
