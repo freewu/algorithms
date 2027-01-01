@@ -1,0 +1,45 @@
+name: release
+
+# 推送里程碑标签即触发发布：
+# 1) 将仓库内容打包为 zip 并作为 release asset 上传；
+# 2) 汇总本次里程碑相对上一里程碑的变更写入 release notes。
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 需要完整的提交历史与标签用于对比上一里程碑
+
+      - name: 打包仓库为 zip
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          zip="algorithms-${tag}.zip"
+          git archive --format=zip --prefix="algorithms-${tag}/" -o "${zip}" "${tag}"
+          echo "ZIP=${zip}" >> "$GITHUB_ENV"
+          ls -lh "${zip}"
+
+      - name: 生成 Release Notes
+        run: |
+          set -euo pipefail
+          bash .github/scripts/gen-release-notes.sh > release-notes.md
+          cat release-notes.md
+
+      - name: 创建 GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" "${ZIP}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md
